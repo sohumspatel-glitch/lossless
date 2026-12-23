@@ -70,6 +70,26 @@ Spotify albums and playlists always download in full, into their own folder, num
 | Size | About 40 to 50 MB for a 3.5 minute song |
 | File name | `Artist - Title.flac` (Spotify and search), or the video title (YouTube) |
 
+## Why not just ask Claude Code?
+
+You could type "download this song as FLAC" into Claude Code with no skill installed. It would work something out, but it starts from zero every time, so the result changes from run to run. One time you get an MP3, the next a file that was compressed twice, upsampled, or labelled "hi-res" when it isn't. lossless writes those decisions down once, and every run follows them.
+
+| | Asking Claude Code with no skill | lossless |
+|---|---|---|
+| Quality | Whatever format it picks that day | Always the best stream (256k Premium first, then 251), decoded once, never compressed again |
+| Right song | Downloads the first match it finds | The `/lossless` skill checks the artist and title before downloading, and asks you if they don't match |
+| Proof | "Done!" | Reads the finished file and reports format, bit depth, length, size and cover art |
+| Honesty | May call it hi-res or studio quality | Says exactly what YouTube can give you, and never upsamples to fake it |
+| Spotify | Has to work out how to get a Spotify song each time | Never touches Spotify's DRM audio. Uses Spotify for the tags and YouTube Music for the sound |
+| Files | Names and folders vary | `Artist - Title.flac`. Albums and playlists get their own numbered folder |
+| Speed and cost | Claude works it out from scratch, using tokens every time | One command. The Python script doesn't need Claude at all |
+
+### The 1-of-1: one box, any source, the same perfect file
+
+Paste a YouTube link, a YouTube Music link or a Spotify link, or just type the song name. lossless works out where it came from, takes the right route, and you end up with the same thing every time: a tagged FLAC with cover art, from the best audio stream available, and a report showing exactly what you got.
+
+The download tools underneath ([yt-dlp](https://github.com/yt-dlp/yt-dlp) and [spotDL](https://github.com/spotDL/spotify-downloader)) each handle one kind of link and leave the quality settings up to you. lossless puts them behind one input, with the quality, matching and naming already set.
+
 ## Is it really lossless?
 
 Short answer: **the file is lossless. The source isn't.** Here's the honest version.

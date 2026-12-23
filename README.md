@@ -41,9 +41,9 @@ Install ffmpeg if you don't have it:
 Then:
 
 ```bash
-python lossless.py "https://youtu.be/XXXXXXXXXXX"          # a YouTube video
-python lossless.py "https://open.spotify.com/track/..."     # a Spotify track, album or playlist
-python lossless.py white bone drake                         # a song name
+python lossless.py "https://youtu.be/XXXXXXXXXXX"         # a YouTube video
+python lossless.py "https://open.spotify.com/track/..."   # a Spotify track, album or playlist
+python lossless.py white bone drake                       # a song name
 ```
 
 <p align="center"><img src="assets/demo.svg" alt="Terminal output from two real runs" width="100%"></p>

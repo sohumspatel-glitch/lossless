@@ -1,0 +1,7 @@
+*.flac
+*.webm
+*.opus
+*.part
+.lossless-check.spotdl
+__pycache__/
+.DS_Store
